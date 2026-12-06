@@ -1,4 +1,6 @@
-# Uschi's Skincare Guide
+# Uschi's Skincare Guide (Archiv)
+
+> Bereinigt im Dezember 2026: Das Archiv lädt nichts mehr von außen. Schriften kommen aus `../schriften/`, die Dateiliste aus `produkte/dateien.json`, und es gibt keine Bilder mehr über microlink.io oder Shop-Links.
 
 Eine interaktive Seite, die aus deiner Produktliste eine persönliche Morgen- und Abendroutine zusammenstellt. Besucher wählen Hauttyp, Themen, Erfahrung und Budget. Die Seite besteht aus einer einzigen `index.html`, die Produkte liegen als JSON-Dateien im Ordner `produkte/`.
 
@@ -111,7 +113,7 @@ Unter der Routine kann man sie als Bild speichern (mit Schreiblinie „Anwendung
 
 ## Bilder
 
-Produktbilder und Namen holt die Seite über microlink.io. Logos und Platzhalter werden erkannt und nie angezeigt. Wird kein Produktbild gefunden, erscheint nur der Name. Der „freigestellte" Look entsteht per CSS (weiße Bildhintergründe verschwinden). Ein echtes Freistellen funktioniert nur mit einem transparenten PNG im Feld `bild`.
+Im Archiv werden nur eigene Bilder aus dem Repository angezeigt (Feld `bild` mit relativem Pfad). Externe Bildlinks und der frühere Abruf über microlink.io sind entfernt. Ohne eigenes Bild erscheint nur der Name.
 
 ## Hinweise
 
