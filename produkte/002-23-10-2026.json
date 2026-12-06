@@ -130,7 +130,8 @@
     ],
     "zeit": "abends",
     "preis": "12,85",
-    "erfahrung": ["anfaenger"]
+    "erfahrung": ["anfaenger"],
+    "uschi": "ausgezeichnet"
   },
   {
     "link": "https://www.dm.de/p/d/1459264/geek-und-gorgeous-gesichtsserum-101-a-game-10-0-1-prozent-retinal",
@@ -148,7 +149,8 @@
     ],
     "zeit": "abends",
     "preis": "18,35",
-    "erfahrung": ["erfahren"]
+    "erfahrung": ["erfahren"],
+    "uschi": "ausgezeichnet"
   },
   {
     "link": "https://www.dm.de/p/d/2978218/geek-und-gorgeous-gesichtsserum-101-a-game-20-0-2-prozent-retinal",
@@ -167,7 +169,8 @@
     ],
     "zeit": "abends",
     "preis": "22,35",
-    "erfahrung": ["fortgeschritten"]
+    "erfahrung": ["fortgeschritten"],
+    "uschi": "ausgezeichnet"
   },
   {
     "link": "https://www.dm.de/p/d/1306263/geek-und-gorgeous-gesichtscreme-101-happier-barrier",
@@ -215,6 +218,7 @@
     "zeit": "abends",
     "aktiv": true,
     "preis": "19,50",
-    "erfahrung": ["experte"]
+    "erfahrung": ["experte"],
+    "uschi": "ausgezeichnet"
   }
 ]

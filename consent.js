@@ -21,11 +21,11 @@
   document.getElementById("sg-cb-n").onclick=function(){var had=v==="fonts";set("min");v="min";d.remove();if(had)location.reload()};
  }
  var css=document.createElement("style");
- css.textContent='#sg-cb{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fbf9f4;color:#1c1c1a;border-top:2px solid #1c1c1a;font:13px/1.55 system-ui,"Montserrat",sans-serif}'
-  +'#sg-cb .cbi{max-width:980px;margin:0 auto;padding:16px clamp(16px,4vw,32px)}#sg-cb p{margin:6px 0;max-width:80ch}#sg-cb a{color:inherit}'
-  +'#sg-cb .cbb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#sg-cb button{font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 18px;border:1px solid #1c1c1a;background:transparent;color:#1c1c1a;cursor:pointer;border-radius:0}'
-  +'#sg-cb button#sg-cb-y{background:#1c1c1a;color:#fbf9f4}'
-  +'@media (prefers-color-scheme:dark){#sg-cb{background:#1b1b19;color:#efece4;border-top-color:#efece4}#sg-cb button{border-color:#efece4;color:#efece4}#sg-cb button#sg-cb-y{background:#efece4;color:#1b1b19}}';
+ css.textContent='#sg-cb{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#F3EEE3;color:#151412;border-top:1px solid #151412;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}'
+  +'#sg-cb .cbi{max-width:1440px;margin:0 auto;padding:18px 32px}#sg-cb .cbi>b{display:block;font:500 11px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:#6E685C}#sg-cb p{margin:6px 0;max-width:80ch;color:#4A463E}#sg-cb p b{color:#151412}#sg-cb a{color:inherit}'
+  +'#sg-cb .cbb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#sg-cb button{font:600 13.5px/1.1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:9px 16px;border:1px solid #151412;background:transparent;color:#151412;cursor:pointer;border-radius:99px}'
+  +'#sg-cb button:hover{background:#151412;color:#F3EEE3}#sg-cb button#sg-cb-y{background:#151412;color:#F3EEE3}#sg-cb button:focus-visible{outline:3px solid #151412;outline-offset:2px;box-shadow:0 0 0 6px #CDF443}'
+  +'@media (prefers-color-scheme:dark){#sg-cb{background:#151412;color:#F3EEE3;border-top-color:#F3EEE3}#sg-cb p{color:#CFC7B6}#sg-cb p b{color:#F3EEE3}#sg-cb .cbi>b{color:#A39B8A}#sg-cb button{border-color:#F3EEE3;color:#F3EEE3}#sg-cb button#sg-cb-y{background:#F3EEE3;color:#151412}}';
  document.head.appendChild(css);
  if(v==="fonts")fonts();
  window.sgConsent=function(){box()};

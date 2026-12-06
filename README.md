@@ -58,12 +58,13 @@ Eine Datei ist eine Liste von Produkten:
 | `zeit` | nein | `"morgens"` oder `"abends"`. Ohne Angabe: beides. |
 | `erfahrung` | nein | Liste aus `anfaenger`, `erfahren`, `fortgeschritten`, `experte`. Ohne Angabe: für alle. |
 | `konflikt` | nein | Schrittnamen oder Produktlinks, mit denen das Produkt nicht kombiniert werden soll. |
-| `hinweis` | nein | Hellblaue Box, z. B. zur Lagerung (Kühlschrank). |
+| `hinweis` | nein | Hinweisbox mit Ink-Linie links, z. B. zur Lagerung (Kühlschrank). |
 | `preis` | nein | Aktueller Preis, als Zahl oder Text (`12.95` oder `"12,95"`). |
 | `preis_alt` | nein | Alter Preis. Wird durchgestrichen mit Rabatt in Prozent angezeigt. |
 | `etikett` | nein | Handschrift-Beschriftung auf der Flasche (mit `SHOW_LABELS=false` in der `index.html` abschaltbar), auf der Flasche, `\n` = Zeilenumbruch (z. B. `"Mighty\nMelt"`). Ohne Angabe wird sie aus dem Namen gekürzt. |
 | `farbe` | nein | Farbe der Flüssigkeit in der Illustration als Hex-Wert (z. B. `"#f0c2cc"`). Wirkt beim Erzeugen mit `make_illustrations.py`. |
 | `aktiv` | nein | `false` blendet das Produkt aus. |
+| `uschi` | nein | Uschi-Siegel auf der Produktseite: `"ausgezeichnet"`, `"sehr gut"` oder `"gut"`. Ohne Angabe zeigt die Seite „von Uschi getestet“. Die Siegel liegen in `siegel/`. |
 
 ### Schritte (`schritt`)
 
