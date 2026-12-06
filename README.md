@@ -9,8 +9,11 @@ Live: https://uschimarcel.github.io/UschisSkincare/
 ```
 index.html          Seite, Logik und Design (selten ändern)
 impressum.html      Impressum
+datenschutz.html    Datenschutzerklärung
+schriften/          Schriften (Montserrat, Archivo Black) samt Lizenz, lokal gehostet
 produkte/
   002-….json        Produktdateien (hier kommen neue Produkte rein)
+  dateien.json      Liste der Produktdateien (wird automatisch erzeugt)
   _vorlage.json     Vorlage mit allen Feldern (wird nicht geladen)
 bilder/
   <kennung>.svg     Glas-Illustration pro Produkt (automatisch gefunden)
@@ -20,7 +23,7 @@ scripts/
 ARCHIV/             Stand der Seite vor dem Redesign (wird nicht geladen)
 ```
 
-Die Seite lädt alle `.json`-Dateien aus `produkte/` automatisch, sortiert nach Dateinamen (`002` vor `010`). Dateien, die mit `_` beginnen, und `dateien.json` werden ignoriert. Es ist keine Änderung an der `index.html` nötig, wenn Produkte dazukommen.
+Die Seite lädt alle Dateien, die in `produkte/dateien.json` stehen, sortiert nach Dateinamen (`002` vor `010`). Diese Liste schreibt eine GitHub Action (`.github/workflows/dateiliste.yml`) bei jedem Push in `produkte/` automatisch neu, du musst sie also nicht anfassen. Dateien, die mit `_` beginnen, werden ignoriert. Es ist keine Änderung an der `index.html` nötig, wenn Produkte dazukommen.
 
 ## Neue Produkte hinzufügen
 
@@ -54,7 +57,7 @@ Eine Datei ist eine Liste von Produkten:
 | `schritt` | ja | Schritt der Routine (siehe unten). |
 | `beschreibung` | nein | Kurzer Text auf der Karte. |
 | `tags` | nein | Hauttypen und Themen gemischt (siehe unten). |
-| `bild` | nein | Eigener Bildpfad im Repository (z. B. `bilder/mein-foto.jpg`). Externe Links (`https://…`) werden bewusst ignoriert, damit keine fremden Shop-Bilder erscheinen. Ohne Angabe wird `bilder/<kennung>.svg` genutzt. |
+| `bild` | nein | Eigener Bildpfad im Repository (z. B. `bilder/mein-foto.jpg`). Bitte keine externen Links (`https://…`) eintragen: Sie werden ignoriert, damit keine fremden Shop-Bilder erscheinen. Ohne Angabe wird `bilder/<kennung>.svg` genutzt. |
 | `zeit` | nein | `"morgens"` oder `"abends"`. Ohne Angabe: beides. |
 | `erfahrung` | nein | Liste aus `anfaenger`, `erfahren`, `fortgeschritten`, `experte`. Ohne Angabe: für alle. |
 | `konflikt` | nein | Schrittnamen oder Produktlinks, mit denen das Produkt nicht kombiniert werden soll. |
@@ -115,7 +118,7 @@ Unter der Routine kann man sie als Bild speichern (mit Schreiblinie „Anwendung
 ## Fehlersuche
 
 - **Keine Produkte sichtbar:** Meist ist eine JSON-Datei fehlerhaft (fehlendes Komma, fehlende Klammer). Hänge `?debug` an die Adresse (`…/UschisSkincare/?debug`), dann zeigt die Seite den Fehler samt Dateinamen an. Eine fehlerhafte Datei wird komplett übersprungen.
-- **Änderung nicht sichtbar:** Bis zu zwei Minuten warten, dann mit Strg+F5 (Cmd+Shift+R) neu laden. Die Dateiliste wird kurz zwischengespeichert.
+- **Änderung nicht sichtbar:** Bis zu zwei Minuten warten, dann mit Strg+F5 (Cmd+Shift+R) neu laden. Die Dateiliste wird bis zu zwei Minuten zwischengespeichert. Fehlt ein neues Produkt ganz, prüfe unter „Actions“, ob „Dateiliste aktualisieren“ durchgelaufen ist.
 - **Kein Bild bei einem Produkt:** Es fehlt `bilder/<kennung>.svg`. Mit `python scripts/make_illustrations.py` erzeugen oder einen eigenen Pfad in `bild` eintragen.
 - **Budget-Regler fehlt:** Kein Produkt hat einen `preis`.
 
@@ -152,4 +155,4 @@ Unter der Routine erzeugt „Code erzeugen“ einen 6-stelligen Code mit der Aus
 
 ## Datenschutz
 
-`datenschutz.html` enthält die Datenschutzerklärung, `consent.js` den Hinweis beim ersten Besuch. Google Fonts werden erst nach Zustimmung geladen, sonst gelten Standardschriften. Es gibt keine Cookies, nur funktionalen lokalen Speicher. Die Shop-Links sind keine Affiliate-Links. Die Texte sind keine Rechtsberatung und sollten bei Änderungen der Seite geprüft werden.
+`datenschutz.html` enthält die Datenschutzerklärung. Die Seite lädt nichts von fremden Servern: Schriften liegen in `schriften/`, Bilder in `bilder/`, die Produktliste in `produkte/`. Deshalb braucht es keinen Zustimmungs-Hinweis mehr. Die einzigen externen Adressen sind die Shop-Links (`link`), die erst beim Anklicken aufgerufen werden. Es gibt keine Cookies, nur funktionalen lokalen Speicher. Die Shop-Links sind keine Affiliate-Links. Die Texte sind keine Rechtsberatung und sollten bei Änderungen der Seite geprüft werden.

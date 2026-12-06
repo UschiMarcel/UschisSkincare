@@ -194,7 +194,7 @@
 #sg .budget input[type=range]{transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){#sg *{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Archivo:wdth,wght@125,800&display=swap">
+<link rel="stylesheet" href="../schriften/schriften.css">
 
 <h2>Uschi's Skincare Guide</h2>
 <p class="intro"><b>Ich hab hier wat janz Spezielles. Nur für dich &lt;3</b><br>Garantiert ohne L'Oréal, Neutrogena und ähnliche große Kosmetikhäuser</p>
@@ -280,28 +280,8 @@ var ALIAS={"anti-aging":"antiaging","anti aging":"antiaging","anti_aging":"antia
 function cmpName(a,b){return a.localeCompare(b,undefined,{numeric:true})}
 function baseUrl(){return location.origin+location.pathname.replace(/[^\/]*$/,"")}
 function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function repoInfo(){
- var m=location.hostname.match(/^([^.]+)\.github\.io$/i),p=location.pathname.split("/").filter(Boolean);
- return m?{owner:m[1],repo:p[0]||(m[1]+".github.io")}:null;
-}
-function listFiles(){
- var ck=null;
- try{ck=JSON.parse(localStorage.getItem("sg-files")||"null")}catch(e){}
- if(ck&&Date.now()-ck.t<120000)return Promise.resolve(ck.l);
- var fallback=function(){
-  return getJSON(baseUrl()+CFG.ordner+"/dateien.json").catch(function(){return ck?ck.l:[]});
- };
- var ri=repoInfo();
- if(!ri)return fallback();
- return getJSON("https://api.github.com/repos/"+ri.owner+"/"+ri.repo+"/contents/"+CFG.ordner)
-  .then(function(a){
-   var l=a.filter(function(f){return f.type==="file"&&/\.json$/i.test(f.name)&&f.name.charAt(0)!=="_"&&f.name!=="dateien.json"})
-    .map(function(f){return f.name}).sort(cmpName);
-   try{localStorage.setItem("sg-files",JSON.stringify({t:Date.now(),l:l}))}catch(e){}
-   return l;
-  })
-  .catch(fallback);
-}
+/* Archiv: feste Dateiliste im Repository, keine Abfrage bei GitHub */
+function listFiles(){return getJSON(baseUrl()+CFG.ordner+"/dateien.json").catch(function(){return []})}
 var SA={"salbe":"Salbe","salben":"Salbe","peeling":"Peeling","aha":"Peeling","aha-peeling":"Peeling","reinigung":"Reinigungs-Cleanser","reinigung-cleanser":"Reinigungs-Cleanser","cleanser":"Reinigungs-Cleanser","reinigungs-öle":"Reinigungs-Öle","reinigungsöle":"Reinigungs-Öle","reinigungsöl":"Reinigungs-Öle","reinigungs-oele":"Reinigungs-Öle","reinigungsoel":"Reinigungs-Öle","öl":"Reinigungs-Öle","oel":"Reinigungs-Öle","balsam":"Reinigungs-Öle","reinigungsbalsam":"Reinigungs-Öle","retinol":"Retinol / Anti-Aging","retinal":"Retinol / Anti-Aging","anti-aging":"Retinol / Anti-Aging","anti aging":"Retinol / Anti-Aging","retinol/anti-aging":"Retinol / Anti-Aging"};
 function stepName(v){
  var st=String(v||"").trim();
@@ -429,31 +409,10 @@ function blockImage(u){
  for(var k in CACHE){if(CACHE[k]&&CACHE[k].img===u)delete CACHE[k]}
  save();rerenderSoon();
 }
+/* Archiv: keine Bilder von außen (früher microlink.io). Nur eigene Bilder aus dem Repository. */
 function meta(p,done){
- if(!SHOW_IMAGES)return done({img:"",name:p.name||nameFromUrl(p.url)});
- if(p.img&&p.name)return done({img:p.img,name:p.name});
- var m=CACHE[p.url];
- if(m&&((m.img&&!badImage(m.img))||(m.fail&&Date.now()-m.t<21600000)))return done({img:p.img||m.img,name:p.name||m.name});
- var tries=["","&prerender=true"],i=0,name="";
- function finish(u){
-  CACHE[p.url]={img:u,name:name,step:p.step,t:Date.now(),fail:!u};save();
-  done({img:p.img||u,name:p.name||name});
- }
- function retry(){if(++i<tries.length)next();else finish("")}
- function next(){
-  fetch("https://api.microlink.io/?url="+encodeURIComponent(p.url)+tries[i])
-   .then(function(r){return r.json()})
-   .then(function(j){
-    var d=(j&&j.data)||{},t=d.title||"";
-    if(!name&&t&&!BADNAME.test(t))name=t;
-    var u=d.image&&d.image.url||"";
-    if(badImage(u,d))return retry();
-    if(sharedOther(p,u)){blockImage(u);return retry()}
-    finish(u);
-   })
-   .catch(retry);
- }
- next();
+ var own=p.img&&!/^(https?:)?\/\//i.test(p.img)?p.img:"";
+ done({img:SHOW_IMAGES?own:"",name:p.name||nameFromUrl(p.url)});
 }
 function fillImage(box,m){
  if(!SHOW_IMAGES){box.innerHTML="";return}

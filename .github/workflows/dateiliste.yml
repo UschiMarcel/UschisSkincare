@@ -1,0 +1,41 @@
+# Hält produkte/dateien.json aktuell, damit die Seite ohne Abfrage bei api.github.com auskommt.
+# Nutzt keine fremden Actions, nur git und python auf dem GitHub-Runner.
+name: Dateiliste aktualisieren
+on:
+  push:
+    branches: [main]
+    paths: ["produkte/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository holen
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+      - name: dateien.json schreiben
+        working-directory: repo
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = "produkte"
+          l = sorted(f for f in os.listdir(d) if f.lower().endswith(".json") and not f.startswith("_") and f != "dateien.json")
+          with open(os.path.join(d, "dateien.json"), "w") as fh:
+              json.dump(l, fh, indent=1)
+          PY
+      - name: Committen, falls geändert
+        working-directory: repo
+        run: |
+          if git diff --quiet; then echo "Keine Änderung"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add produkte/dateien.json
+          git commit -m "Dateiliste aktualisiert"
+          git push
+      - name: Seite neu bauen lassen
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || echo "Pages-Build wird beim nächsten Push ausgelöst"
