@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Impressum – Uschi's Skincare Guide</title>
+<style>
+:root{--bg:#F3EEE3;--ink:#151412;--ink2:#4A463E;--soft:#6E685C;--line:#DED5C1}
+:root[data-theme="dark"]{--bg:#151412;--ink:#F3EEE3;--ink2:#CFC7B6;--soft:#A39B8A;--line:#38342D}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);padding:clamp(40px,6vw,88px) clamp(16px,3vw,32px);max-width:1040px;margin:0 auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px #CDF443}
+.back{display:inline-block;font:600 13.5px/1.1 inherit;padding:9px 16px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;margin:0 0 40px}
+.back:hover{background:var(--ink);color:var(--bg)}
+h1{font-weight:500;font-size:clamp(40px,5.6vw,88px);line-height:.95;letter-spacing:-.045em;margin:0 0 40px;padding-bottom:24px;border-bottom:1px solid var(--ink)}
+h2{font:500 11px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+p{max-width:64ch;font-size:15px;color:var(--ink2);margin:0 0 12px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+/* gleiche Darstellung wie der Guide (Hell/Dunkel merkt sich der Browser) */
+(function(){
+ var t=null;try{t=localStorage.getItem("sg-theme")}catch(e){}
+ if(t!=="dark"&&t!=="light"){try{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){t="light"}}
+ document.documentElement.setAttribute("data-theme",t);
+})();
+</script>
+</head>
+<body>
+<a class="back" href="./">← Zurück zum Guide</a>
+<h1>Impressum</h1>
+
+<h2>Angaben gemäß § 5 DDG</h2>
+<p>Marcel Rittau<br>
+Zur Thingstätte 10<br>
+53894 Mechernich</p>
+
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:rittau.marcel@gmail.com">rittau.marcel@gmail.com</a></p>
+
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>Marcel Rittau, Anschrift wie oben.</p>
+
+<h2>Privates Hobbyprojekt</h2>
+<p>Diese Seite ist ein privates Hobbyprojekt. Sie dient nur der Information, ich verdiene kein Geld damit, es gibt keine Werbung und keine Affiliate-Links.</p>
+
+<h2>Hinweis zu den Empfehlungen</h2>
+<p>Die Produktempfehlungen auf dieser Seite sind persönliche Empfehlungen und ersetzen keine medizinische oder dermatologische Beratung. Bei Hautproblemen, Unverträglichkeiten, Schwangerschaft und Stillzeit sprich bitte vor der Anwendung mit einer Ärztin, einem Arzt oder einer Apotheke. Bitte beachte immer auch die Angaben auf der Verpackung.</p>
+
+<h2>Haftung für Inhalte</h2>
+<p>Die Inhalte dieser Seite wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität, insbesondere von Preisen und Produktangaben, kann ich keine Gewähr übernehmen. Preise und Verfügbarkeit können sich beim Händler jederzeit ändern.</p>
+
+<h2>Haftung für Links</h2>
+<p>Diese Seite enthält Links zu externen Websites Dritter (zum Beispiel Drogerien und Hersteller), auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich keine Gewähr übernehmen. Verantwortlich ist immer der jeweilige Anbieter. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+
+<h2>Urheberrecht</h2>
+<p>Die Texte und das Design dieser Seite unterliegen dem deutschen Urheberrecht. Marken- und Produktnamen gehören ihren jeweiligen Inhabern und werden hier nur zur Bezeichnung der empfohlenen Produkte genannt.</p>
+
+<p class="soft" style="margin-top:36px;font-size:13px">Stand: Oktober 2026 · <a href="datenschutz.html">Datenschutz</a></p>
+<script src="consent.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: Bauen
+on:
+  push:
+    branches: [build-temp]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/build_leser.py --ziel android/app/src/main/assets
+          rm -f android/app/src/main/assets/LIESMICH.md
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - working-directory: android
+        run: gradle --no-daemon assembleRelease
+      - run: |
+          mkdir /tmp/apk && cp android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/apk/unsigniert.apk
+          cd /tmp/apk && git init -q -b apk-temp && git config user.email ci@users.noreply.github.com && git config user.name ci && git add . && git commit -qm apk \
+            && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-temp
