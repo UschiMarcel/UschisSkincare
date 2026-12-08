@@ -1,0 +1,16 @@
+name: Pruefen
+on:
+  push:
+    branches: [verify-temp]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          { echo "build-tools: $BT"; "$BT/apksigner" verify -v --print-certs Uschi-Skin.apk 2>&1; echo "exit: $?"; "$BT/aapt" dump badging Uschi-Skin.apk 2>&1 | head -3; } > /tmp/ergebnis.txt || true
+          mkdir /tmp/r && cp /tmp/ergebnis.txt /tmp/r/ && cd /tmp/r && git init -q -b verify-result && git config user.email ci@users.noreply.github.com && git config user.name ci && git add . && git commit -qm r \
+            && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" verify-result
