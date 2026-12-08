@@ -1,0 +1,28 @@
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Uschi Skin
+V2 Signer: certificate SHA-256 digest: 6292e8044f2375e3502b833bf8e288e86638f0ade4331992d2b46bf71aac26b0
+V2 Signer: certificate SHA-1 digest: 73631e58b903f99ec9cb5f9d971428a7d5ec7520
+V2 Signer: certificate MD5 digest: 272551fdfdc7e4338eede7c9e6d52f42
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: a269cb53c368836cb3e6cfd2a980fb65f0b85aa28558c7ba0b17d7aee003088b
+V2 Signer: public key SHA-1 digest: dbef1d0c8b9a63ea4235bea1eed95fab9dac22ae
+V2 Signer: public key MD5 digest: 666af80ef27548a26ecc0cbe7da9618c
+exit: 0
+package: name='de.uschi.skincareauslesetool' versionCode='5' versionName='1.4' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'24'
+targetSdkVersion:'34'
